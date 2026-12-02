@@ -23,8 +23,8 @@ from torchvision.transforms import InterpolationMode, v2
 # 例如：/path/to/CNN_NumRecog/src/data.py -> /path/to/CNN_NumRecog
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-# torchvision 会把 MNIST 放到 <root>/MNIST/raw/。
-# 项目文档约定使用仓库根目录下的 data/。
+# torchvision 会在 <root>/MNIST/raw/ 下读取数据。
+# 默认使用仓库根目录的 data/。
 DEFAULT_DATA_ROOT = PROJECT_ROOT / "data"
 
 # 从 MNIST 官方训练集计算出的均值和标准差。
@@ -154,8 +154,8 @@ def build_loader(
         batch_size: 每个 batch 的样本数，实验默认 128。
         shuffle_seed: 训练集打乱顺序的随机种子。传入相同种子时，不同模型会得到
             相同的样本顺序；正式实验应始终传入。测试集不需要打乱。
-        num_workers: DataLoader 工作进程数。实验固定为 0，原因见模块文档：
-            随机仿射的同步依赖主进程的全局随机状态。
+        num_workers: DataLoader 工作进程数。固定为 0 以保证增强同步，
+            随机仿射依赖主进程的全局随机状态。
         pin_memory: 是否使用锁页内存。CUDA 训练时由调用方设为 ``True``；
             CPU 训练保持 ``False`` 即可。
         root: 数据根目录。

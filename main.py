@@ -523,8 +523,7 @@ def _run_matrix(
 ) -> list[dict[str, object]]:
     """依次在独立子进程中运行完整实验矩阵。
 
-    每组训练都通过 ``python main.py train ...`` 启动，符合实验文档中
-    “每组依次在独立进程运行”的要求。
+    每组训练都通过 ``python main.py train ...`` 启动。
 
     Raises:
         CudaOutOfMemoryError: CUDA 子进程输出中检测到显存不足。
@@ -755,7 +754,7 @@ def run_batch(args: argparse.Namespace) -> None:
     final_run_root: Path | None = None
 
     if device.type == "cuda":
-        # 先按用户给定 batch size；若大于 64，再按文档尝试 64。
+        # 先按用户给定 batch size；若大于 64，再尝试 64。
         batch_sizes = [args.batch_size]
         if args.batch_size > 64:
             batch_sizes.append(64)

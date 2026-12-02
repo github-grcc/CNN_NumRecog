@@ -30,8 +30,8 @@ from src.utils import (
 def configure_determinism() -> None:
     """关闭会引入额外随机性的加速选项。
 
-    实验文档要求 CUDA 路径关闭 AMP 和 TF32。这里同时关闭 cuDNN 的
-    自动算法选择，尽量让同一台机器上的重复实验保持一致。
+    CUDA 路径关闭 AMP 和 TF32，同时关闭 cuDNN 自动算法选择，
+    以保证重复实验的一致性。
     """
     # cuDNN 使用确定性算法，并关闭 benchmark 自动调优。
     torch.backends.cudnn.deterministic = True
@@ -251,7 +251,7 @@ class ResourceMonitor:
     def summary(self) -> dict[str, Any]:
         """返回可直接写入 JSON 的计量结果。
 
-        CPU 组的 GPU 字段为 ``None``，与实验文档中的 ``N/A`` 对应。
+        CPU 组的 GPU 字段为 ``None``。
         """
         mebibyte = 1024**2
 
@@ -581,7 +581,7 @@ def fit(
         record["train_seconds"] for record in history
     )
 
-    # 测试评估放在训练计时和资源计量区间之外，符合实验文档的口径。
+    # 测试评估放在训练计时和资源计量区间之外。
     test_metrics: dict[str, Any] | None = None
     if test_loader is not None:
         test_metrics = evaluate_loss_acc(

@@ -34,7 +34,7 @@ CNN_FLATTEN_DIM = 32 * 7 * 7  # 32 个通道 * 7 * 7 = 1568
 class CNN(nn.Module):
     """双卷积 CNN。
 
-    结构（与 workflow.md 中的表格一致）::
+    结构::
 
         INPUT [B, 1, 28, 28]
           -> Conv2d(1, 16, kernel_size=3, stride=1, padding=1) -> ReLU
@@ -123,7 +123,7 @@ class CNN(nn.Module):
 class MLP(nn.Module):
     """与 CNN 参数量接近的全连接对照网络。
 
-    结构（与 workflow.md 一致）::
+    结构::
 
         INPUT [B, 1, 28, 28]
           -> Flatten(start_dim=1)          # [B, 784]
@@ -190,8 +190,7 @@ def count_parameters(model: nn.Module, trainable_only: bool = True) -> int:
 
     Args:
         model: 任意 PyTorch 模型。
-        trainable_only: 为 ``True`` 时只统计 ``requires_grad=True`` 的参数，
-            与实验文档中的“可训练参数”口径一致。
+        trainable_only: 为 ``True`` 时只统计 ``requires_grad=True`` 的参数。
 
     Returns:
         参数个数。

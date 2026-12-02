@@ -191,3 +191,10 @@
 - 删除“本模块只负责/不负责，见其他文件”等对比式注释，保留函数级参数、返回值和实验关键说明。
 - 同步更新 `submission/CNN_NumRecog/` 提交副本，并清理编译产生的 `__pycache__`。
 - 验证：根目录和提交副本均通过 `compileall`；提交副本 `main.py --help` 和 `src.models` 自检正常。
+
+## 2026-11-30 · OpenCode · 完成 · 去除源码中的项目文档引用
+
+- 删除源码注释中对 `environment.md`、`workflow.md` 和“实验文档”的引用。
+- 将相关说明改为代码自身可理解的条件描述，例如 `num_workers=0` 的增强同步原因、可训练参数统计口径。
+- 同步更新 `submission/CNN_NumRecog/` 提交副本。
+- 验证：根目录与提交副本均通过 Python 语法检查，提交副本 `main.py --help` 正常。
