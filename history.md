@@ -192,6 +192,16 @@
 - 同步更新 `submission/CNN_NumRecog/` 提交副本，并清理编译产生的 `__pycache__`。
 - 验证：根目录和提交副本均通过 `compileall`；提交副本 `main.py --help` 和 `src.models` 自检正常。
 
+## 2026-11-30 · OpenCode · 完成 · 新增代码结构文档
+
+- 新增 `CODE_STRUCTURE.md`：
+  - 目录树和模块职责；
+  - 按文件展开全部类、方法、模块函数和嵌套函数；
+  - 单组训练、评估、预测、批量实验、汇总和 GUI 的调用逻辑树；
+  - 运行产物结构和建议阅读顺序。
+- 当前主源码共 125 个函数/方法，已用 AST 核对文档无遗漏。
+- README 文档表加入 `CODE_STRUCTURE.md` 入口。
+
 ## 2026-11-30 · OpenCode · 完成 · 去除源码中的项目文档引用
 
 - 删除源码注释中对 `environment.md`、`workflow.md` 和“实验文档”的引用。
