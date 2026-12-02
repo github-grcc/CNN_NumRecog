@@ -88,6 +88,7 @@ TorchVision 将数据放在 `data/MNIST/raw/`。也可从 CVDF 镜像下载四�
 | --- | --- |
 | [USAGE.md](USAGE.md) | 环境准备、命令行和 GUI 使用方法 |
 | [CODE_STRUCTURE.md](CODE_STRUCTURE.md) | 文件、函数和调用逻辑的树形结构说明 |
+| [PRESENTATION_2_5MIN.md](PRESENTATION_2_5MIN.md) | 2.5 分钟核心代码讲解稿 |
 | [workflow.md](workflow.md) | CNN 和全连接网络的层配置、张量形状与参数量 |
 | [environment.md](environment.md) | 虚拟环境、依赖、设备回退与目录结构 |
 | [experiment.md](experiment.md) | 两阶段实验、数据增强、指标口径与产出 |
