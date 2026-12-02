@@ -1,22 +1,6 @@
-"""MNIST 单图预测与实验对比的 Tkinter 图形界面。
+"""单图预测与实验对比的 Tkinter 图形界面。
 
-界面分为两个页签：
-
-    单图预测
-        选择图片和权重，调用与命令行 ``predict`` 相同的预处理和推理函数，
-        显示预测数字、置信度、Top-3 和 10 类概率条。
-
-    实验对比
-        读取 ``artifacts/*/summary.json``，展示阶段/模型汇总、多种子差值
-        和逐次运行明细，并预览 curves/kernels/feature_maps/misclassified。
-
-设计取舍：
-
-    - 只使用标准库 Tkinter 和项目已有依赖，不额外引入 GUI 框架。
-    - 图表预览直接显示训练时生成的 PNG，不嵌入 Matplotlib，避免
-      ``src.evaluate`` 强制使用 Agg 后端后与 TkAgg 冲突。
-    - 权重和图片处理复用 ``src.evaluate`` 的现有函数，保证 GUI 与命令行
-      的单图预测完全一致。
+包含单图预测和实验对比两个页签；图表直接读取训练生成的 PNG。
 """
 
 from __future__ import annotations

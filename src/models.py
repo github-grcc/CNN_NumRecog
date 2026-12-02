@@ -1,13 +1,6 @@
-"""MNIST 手写数字识别网络。
+"""CNN 与 MLP 网络结构。
 
-本模块只定义网络结构，不包含数据读取、训练或评估逻辑。
-两个模型遵循同一套输入输出约定：
-
-    输入:  [B, 1, 28, 28] 的 float32 张量
-    输出:  [B, 10] 的 logits，第 i 列对应数字 i
-
-训练时把 logits 和 [B] 的整数标签直接交给 ``CrossEntropyLoss``；
-预测时对第 1 维做 ``argmax`` 得到数字类别。
+输入为 ``[B, 1, 28, 28]``，输出为 ``[B, 10]`` logits。
 """
 
 from __future__ import annotations

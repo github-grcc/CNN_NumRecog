@@ -1,16 +1,6 @@
-"""MNIST 手写数字识别实验的命令行入口。
+"""MNIST 实验命令行入口。
 
-提供六个子命令::
-
-    python main.py train    --stage basic --model cnn --seed 42
-    python main.py evaluate --run-dir artifacts/<run>
-    python main.py predict  --checkpoint artifacts/<run>/weights/final.pt --image digit.png
-    python main.py batch    # 2 阶段 × 2 模型 × 3 种子，训练后自动评估
-    python main.py report   --run-root artifacts/<batch>/<attempt>
-    python main.py gui      # 单图预测与实验对比图形界面
-
-``batch`` 按实验文档要求为每组配置启动独立子进程，并统一选择设备；
-训练完成后逐组生成测试曲线、卷积核、特征图和错分样本，最后写出汇总表。
+子命令：train、evaluate、predict、batch、report、gui。
 """
 
 from __future__ import annotations

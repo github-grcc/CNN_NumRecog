@@ -1,8 +1,4 @@
-"""项目通用工具：运行目录、JSON 读写和环境信息。
-
-这些函数不包含模型或训练逻辑，只负责文件和环境层面的杂务，
-供 ``train.py``、``evaluate.py`` 和 ``main.py`` 共用。
-"""
+"""通用工具：运行目录、JSON 读写和环境信息。"""
 
 from __future__ import annotations
 

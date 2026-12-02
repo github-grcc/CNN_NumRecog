@@ -1,30 +1,8 @@
 """MNIST 数据读取、预处理和 DataLoader。
 
-数据流程（与 experiment.md 一致）::
-
-    MNIST 原始图片 (PIL, 28x28 灰度)
-      -> [仅“增强阶段 + 训练集”] RandomAffine
-      -> ToImage()                        # CHW uint8 张量
-      -> ToDtype(float32, scale=True)     # 像素缩放到 [0, 1]
-      -> Normalize(mean=0.13066, std=0.30811)
-      -> DataLoader(batch_size=128, num_workers=0)
-
-两个阶段：
-
-    basic      训练/测试都只做缩放和标准化。
-    augmented  训练集额外做随机仿射；测试集仍然只做缩放和标准化。
-
-增强同步（实验文档要求）：
-    同一个种子下，CNN 和 MLP 必须看到相同的数据顺序和相同的仿射参数。
-    本模块通过以下两条约定实现：
-
-    1. 两个 DataLoader 使用相同的 ``shuffle_seed``，因此每轮的样本顺序相同。
-    2. 每轮开始迭代前调用 ``set_epoch_seed(seed, epoch)``，重置全局随机状态。
-       在 ``num_workers=0`` 时，transform 在主进程执行，两个模型会从相同的
-       随机状态开始，对同一张图生成相同的 RandomAffine 参数。
-
-    因此正式实验必须保持 ``num_workers=0``；改成多进程后，每个 worker 有独立
-    随机状态，需要额外的 worker 种子同步逻辑。
+``num_workers=0`` 时 RandomAffine 在主进程执行；配合相同的
+``shuffle_seed`` 和每轮 ``set_epoch_seed``，CNN 与 MLP 可获得相同的
+样本顺序和增强参数。
 """
 
 from __future__ import annotations

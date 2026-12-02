@@ -182,3 +182,12 @@
   - `python -m compileall -q main.py src` 通过。
   - 使用模拟 `sys.platform == "win32"` 和 `os.startfile` 验证 GUI 打开汇总的 Windows 分支。
   - 训练、评估、批量实验和 GUI 的其余代码只依赖 `pathlib`、`sys.executable` 和现有跨平台依赖，无需额外改动。
+
+## 2026-11-30 · OpenCode · 完成 · 精简源码注释
+
+- 精简各模块顶部说明，只保留职责和必要约束：
+  - `train.py` 改为“模型训练流程：设备选择、训练循环、资源计量和权重保存。”
+  - `models.py`、`data.py`、`evaluate.py`、`report.py`、`gui.py`、`utils.py` 和 `main.py` 同步压缩冗余说明。
+- 删除“本模块只负责/不负责，见其他文件”等对比式注释，保留函数级参数、返回值和实验关键说明。
+- 同步更新 `submission/CNN_NumRecog/` 提交副本，并清理编译产生的 `__pycache__`。
+- 验证：根目录和提交副本均通过 `compileall`；提交副本 `main.py --help` 和 `src.models` 自检正常。
